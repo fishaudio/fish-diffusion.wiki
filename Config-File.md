@@ -79,7 +79,20 @@ model = dict(
 
 Since this is a Python script, you can load dataset from any folder you like.  
 But... What if I have 100+ speakers? I can't setup manually and I don't know how to write Python code :(  
-Don't worry, you can use the following utils:
+Don't worry. You can use the following folder structure and scripts:
+```
+dataset
+├───train
+│   ├───speaker0 # Train data for speaker 0
+│   |   └───xxx1-xxx1.wav
+│   └───speaker1
+│       └───xxx1-xxx1.wav
+└───valid
+    ├───speaker0  # Test data for speaker 0. You can pick some from other speakers
+    |   └───xxx1-xxx1.wav
+    └───speaker1
+        └───xxx1-xxx1.wav
+```
 
 ```python
 from fish_diffusion.datasets.audio_folder import AudioFolderDataset
@@ -87,10 +100,11 @@ from fish_diffusion.datasets.audio_folder import AudioFolderDataset
 speaker_mapping = {}
 
 speaker_mapping = AudioFolderDataset.get_speaker_map_from_subfolder("dataset/train", speaker_mapping) # Update speaker_mapping using subfolders in `dataset/train`.
+
+# This will update speaker_mapping to {'speaker0': 0, 'speaker': 1}
+
 train_datasets = AudioFolderDataset.get_datasets_from_subfolder("dataset/train", speaker_mapping)  # Build datasets manually.
 valid_datasets = AudioFolderDataset.get_datasets_from_subfolder("dataset/valid", speaker_mapping)  # Build datasets manually.
-
-print(speaker_mapping)
 
 dataset = dict(
     train=dict(
