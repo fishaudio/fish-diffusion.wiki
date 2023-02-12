@@ -16,7 +16,7 @@ Preprocessing config currently includes two components: `text_features_extractor
 
 Stable feature extractors are `HubertSoft` and `ChineseHubertSoft.` Although there is a `Chinese` in the second one, it works on multilingual and outperforms the vanilla one.
 
-You can choose `ParselMouthPitchExtractor` or `CrepePitchExtractor` to extract the pitch. In most cases, ParselMouth is good enough, and it's literally 100x faster than Crepe. However, in some edge cases, Crepe is more robust and stable.
+To extract the pitch, you can choose `ParselMouthPitchExtractor` or `CrepePitchExtractor`. ParselMouth is good enough in most cases, and it's literally 100x faster than Crepe. However, in some edge cases, Crepe is more robust and stable. For more results, see [Pitch Extractors](https://github.com/fishaudio/fish-diffusion/wiki/Pitch-Extractors).
 
 ```python
 # HubertSoft Example
