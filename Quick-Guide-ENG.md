@@ -38,7 +38,7 @@ Then you will be already on your Fish environment and you can proceed installati
 
  After that you need to run
 
-     conda install poetry
+     pip install poetry
 
  Once you have finished the base to set up the environment, proceed to download FishSVC from the [GitHub](https://github.com/fishaudio/fish-diffusion)
 
